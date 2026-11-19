@@ -3,3 +3,6 @@ __pycache__/
 .env
 .env.*
 .claude/settings.local.json
+
+# experiment 2: raw per-request responses (~20 MB) stay local; see README
+experiments/thinking/results/raw/
