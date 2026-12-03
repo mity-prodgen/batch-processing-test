@@ -1,0 +1,338 @@
+<title>Fable vs Opus Token Probe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: a single reading column (~44rem) with full-width figure rows; the ratio chart is a log-scale forest plot drawn in HTML so it reflows on phones. */
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --fg: #1b2228;
+  --muted: #5b6670;
+  --line: #d9dee3;
+  --band: #e6efe9;
+  --accent: #1f6f8b;
+  --more: #c2521b;
+  --fewer: #2d5fb4;
+  --same: #2f7d4f;
+  --unsettled: #7b8590;
+  --fable: #7a4cc2;
+  --opus: #1f6f8b;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171b; --surface: #1a2026; --fg: #e3e8ec; --muted: #9aa5ae; --line: #2c353d;
+    --band: #1d3027; --accent: #5fb3cf; --more: #ec8a55; --fewer: #7ea4ec; --same: #5cc28a;
+    --unsettled: #8b959e; --fable: #b292ec; --opus: #5fb3cf; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171b; --surface: #1a2026; --fg: #e3e8ec; --muted: #9aa5ae; --line: #2c353d;
+  --band: #1d3027; --accent: #5fb3cf; --more: #ec8a55; --fewer: #7ea4ec; --same: #5cc28a;
+  --unsettled: #8b959e; --fable: #b292ec; --opus: #5fb3cf; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 3rem 4rem;
+}
+.wrap { max-width: 52rem; margin: 0 auto; display: grid; gap: 3rem; }
+.prose { max-width: 42rem; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+section { display: grid; gap: 1rem; }
+.eyebrow { font: 500 0.75rem/1 var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.2rem; line-height: 1.5; max-width: 40rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+code, .mono { font-family: var(--font-data); font-size: 0.88em; }
+a { color: var(--accent); }
+ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+header { display: grid; gap: 1rem; }
+
+/* headline numbers */
+.findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 520px) { .findings { grid-template-columns: minmax(0, 1fr); } }
+.finding { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem 1.2rem; display: grid; gap: 0.35rem; align-content: start; }
+.finding .num { font: 600 2rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.finding .num small { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+.finding .what { font-weight: 600; }
+.finding p { font-size: 0.92rem; color: var(--muted); }
+.finding.more .num { color: var(--more); }
+.finding.same .num { color: var(--same); }
+
+/* forest plot */
+.figure { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.2rem; display: grid; gap: 1.4rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; font-size: 0.85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.key { width: 0.7rem; height: 0.7rem; border-radius: 50%; display: inline-block; border: 2px solid currentColor; }
+.key.filled { background: currentColor; }
+.key.band { border-radius: 2px; border: none; background: var(--band); width: 1.2rem; }
+.panel { display: grid; gap: 0.3rem; }
+.panel h3 { margin-bottom: 0.3rem; }
+.row { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 8.5rem; align-items: center; gap: 0.75rem; min-height: 2rem; }
+.row.def { border-top: 1px dashed var(--line); padding-top: 0.3rem; }
+.row .lab { font-size: 0.9rem; }
+.row.def .lab { font-weight: 600; }
+.row .val { font: 0.85rem/1.3 var(--font-data); font-variant-numeric: tabular-nums; text-align: right; }
+.row .val .rd { display: block; font-family: var(--font-body); font-size: 0.78rem; }
+.track { position: relative; height: 1.6rem; }
+.track .zone { position: absolute; top: 0; bottom: 0; background: var(--band); }
+.track .one { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--muted); opacity: 0.6; }
+.track .ci { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: currentColor; }
+.track .pt { position: absolute; top: 50%; width: 0.75rem; height: 0.75rem; margin: -0.375rem 0 0 -0.375rem; border-radius: 50%; border: 2px solid currentColor; background: var(--surface); }
+.track .pt.filled { background: currentColor; }
+.axis { position: relative; height: 1.2rem; font: 0.72rem/1 var(--font-data); color: var(--muted); }
+.axis span { position: absolute; transform: translateX(-50%); top: 0.2rem; }
+.axisrow { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 8.5rem; gap: 0.75rem; }
+.c-more { color: var(--more); } .c-fewer { color: var(--fewer); } .c-same { color: var(--same); } .c-unsettled { color: var(--unsettled); }
+
+@media (max-width: 640px) {
+  .row, .axisrow { grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 0.6rem; }
+  .row .lab { grid-column: 1; grid-row: 1; }
+  .row .val { grid-column: 2; grid-row: 1; }
+  .row .track { grid-column: 1 / -1; grid-row: 2; }
+  .row .val .rd { display: inline; margin-left: 0.4rem; }
+  .axisrow > :first-child, .axisrow > :last-child { display: none; }
+  .axisrow .axis { grid-column: 1 / -1; }
+  .axis .minor { display: none; }
+}
+
+/* tables */
+.tablebox { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { padding: 0.55rem 0.8rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 600; font-size: 0.78rem; color: var(--muted); letter-spacing: 0.03em; }
+td.n, th.n { text-align: right; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: none; }
+tr.dflt td { font-weight: 600; }
+.swatch { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 2px; margin-right: 0.45rem; vertical-align: 0.05rem; }
+.bar { display: inline-block; height: 0.55rem; border-radius: 2px; vertical-align: middle; margin-left: 0.5rem; }
+
+.callout { border-left: 3px solid var(--more); padding: 0.2rem 0 0.2rem 1rem; display: grid; gap: 0.6rem; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem 1rem; }
+details > summary { cursor: pointer; font-weight: 600; }
+details[open] > summary { margin-bottom: 0.8rem; }
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+pre { font: 0.78rem/1.5 var(--font-data); overflow-x: auto; margin: 0; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Token-use probe · v2 · run 2 December 2026</div>
+  <h1>Does Fable 5.2 spend more tokens than Opus 5.5?</h1>
+  <p class="lede">Overall, no. On coding, yes. On the same 45 prompts, Fable at its default effort used about as many output tokens as Opus at its default. On the 15 coding tasks it used about 1.5× as many, and that gap grew with effort. Both models got almost everything right, so the extra tokens bought nothing measurable here.</p>
+  <p class="muted small">1,080 requests through the Message Batches API: 2 models × 4 effort levels × 45 prompts × 3 repeats. Total cost $16.61. The design and the rule for reading the results were written down before anything ran.</p>
+</header>
+
+<section class="findings" aria-label="Main results">
+  <div class="finding same">
+    <div class="what">All prompts, at each model's default</div>
+    <div class="num">1.06× <small>0.97–1.17</small></div>
+    <p>Fable high ÷ Opus medium, output tokens per prompt. Reads as about the same.</p>
+  </div>
+  <div class="finding more">
+    <div class="what">Coding, at each model's default</div>
+    <div class="num">1.49× <small>1.29–1.73</small></div>
+    <p>Fable used more tokens. At twice the price per token, that's about 3× the cost per coding prompt.</p>
+  </div>
+  <div class="finding same">
+    <div class="what">Reasoning, at each model's default</div>
+    <div class="num">0.89× <small>0.84–0.94</small></div>
+    <p>About the same. On reasoning, Fable used the same or fewer tokens at every effort level.</p>
+  </div>
+  <div class="finding">
+    <div class="what">Accuracy</div>
+    <div class="num">1,079 <small>of 1,080</small></div>
+    <p>The one miss was Opus at low effort on a calendar problem (43 instead of 44). Every coding run passed its tests.</p>
+  </div>
+</section>
+
+<section>
+  <div class="prose" style="display:grid;gap:0.8rem">
+    <h2>Fable ÷ Opus, output tokens per prompt</h2>
+    <p>Each dot is the geometric mean of the per-prompt ratios, so it describes a typical prompt. The line is its 95% bootstrap interval. Output tokens include thinking, which is billed as output. The shaded band, 0.8× to 1.25×, is the "about the same" zone set in the plan.</p>
+  </div>
+  <div class="figure" id="forest">
+    <div class="legend" aria-label="How to read the chart">
+      <span class="c-more"><i class="key filled"></i>Fable more: interval above 1.25×</span>
+      <span class="c-fewer"><i class="key filled"></i>Fable fewer: interval below 0.8×</span>
+      <span class="c-same"><i class="key filled"></i>About the same: interval inside the band</span>
+      <span class="c-unsettled"><i class="key"></i>Not settled: interval crosses a band edge</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="prose" style="display:grid;gap:0.8rem">
+    <h2>What each configuration cost</h2>
+    <p>Cost of the 135 requests in each batch, at batch prices: Fable $4 / $20 and Opus $2 / $10 per million input / output tokens. Because almost every answer was right, cost per right answer follows cost.</p>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Config</th><th class="n">Output / request</th><th class="n">Thinking / request</th><th class="n">Largest reply</th><th>Correct</th><th class="n">Batch cost</th><th class="n">Per right answer</th></tr></thead>
+      <tbody id="costs"></tbody>
+    </table>
+  </div>
+  <p class="muted small">Output and thinking are means per request. Opus is the cheaper model at every effort level: Opus at xhigh cost less than Fable at low.</p>
+</section>
+
+<section>
+  <div class="prose" style="display:grid;gap:0.8rem">
+    <h2>Lowering effort cuts more on Fable</h2>
+    <p>Lower effort ÷ higher effort, output tokens per prompt, all 45 prompts. On Fable, each of the top two steps down removed about a quarter to a third of the tokens. Accuracy didn't change at any step except Opus medium → low, which lost one reasoning answer.</p>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Step</th><th class="n">Fable 5.2</th><th class="n">Opus 5.5</th></tr></thead>
+      <tbody>
+        <tr><td>xhigh → high</td><td class="n">0.70× <span class="muted">(0.63–0.76)</span></td><td class="n">0.81× <span class="muted">(0.76–0.86)</span></td></tr>
+        <tr><td>high → medium</td><td class="n">0.74× <span class="muted">(0.69–0.79)</span></td><td class="n">0.91× <span class="muted">(0.87–0.95)</span></td></tr>
+        <tr><td>medium → low</td><td class="n">0.92× <span class="muted">(0.87–0.98)</span></td><td class="n">0.82× <span class="muted">(0.75–0.88)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">On coding alone, Fable at medium used about the same tokens as Opus at medium (0.97×, interval 0.84–1.12), so the coding gap at the defaults comes mostly from Fable's higher default effort.</p>
+</section>
+
+<section class="prose">
+  <h2>What this can't tell you</h2>
+  <div class="callout">
+    <p><strong>It measures token use and cost, not which model codes better.</strong> Both models solved nearly every prompt at every effort level, so there was nothing for extra thinking to fix. Fable may still earn its price on work hard enough that Opus fails, such as large refactors, subtle bugs or long agent sessions. This probe didn't test that.</p>
+  </div>
+  <ul>
+    <li>Prompts are single-turn and were written or generated for this probe. There are no long contexts, tool calls, multi-turn agent sessions or real team data.</li>
+    <li>45 prompts × 3 repeats. The intervals reflect variation across these prompts, not across every kind of work.</li>
+    <li>Coding is where agent sessions spend most of their tokens, so a 1.5× gap per prompt could add up over a long session. Measuring that needs real tasks run end to end.</li>
+  </ul>
+</section>
+
+<section class="prose">
+  <h2>How it was run</h2>
+  <ul>
+    <li><strong>Models and settings:</strong> <code>claude-fable-5-2</code> and <code>claude-opus-5-5</code>, with <code>output_config.effort</code> set to low, medium, high or xhigh. No <code>thinking</code> parameter was sent, since neither model can turn thinking off. <code>max_tokens</code> was 64,000. Fable's default effort is high and Opus's is medium.</li>
+    <li><strong>30 reasoning problems</strong> from 10 families: dice sums, Josephus, grid paths, coprime counts, Friday the 13ths, digit sums, divisor sums, partitions, stairs and power towers. Each integer answer was computed in code and checked a second, independent way. Grading is exact.</li>
+    <li><strong>15 Python tasks:</strong> 10 written from a spec and 5 bug fixes. Each reply's code ran against hidden tests in a separate, sandboxed process. A check confirmed that every reference solution passes and every buggy or plausible wrong version fails.</li>
+    <li><strong>Statistics:</strong> 10,000 bootstrap resamples over prompts. Each result is reported two ways: the geometric mean of per-prompt ratios (a typical prompt) and the ratio of totals (the bill). The reading rule was applied to the geometric-mean interval.</li>
+    <li><strong>Checks:</strong> before submitting, an offline dry run fed synthetic results with known ratios through the whole pipeline. After the run, every token, cost and correct-answer total was recomputed from the raw API responses, and they all matched.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="prose" style="display:grid;gap:0.8rem">
+    <h2>One change after the run</h2>
+    <p>One coding test was wrong. In <code>k-bizdays</code>, it expected one business day after Sunday 27 December to be Tuesday 29 December. The spec doesn't say that, and 19 of 24 replies from both models answered Monday. That one assertion was removed and every reply regraded. Token counts don't change, only accuracy.</p>
+    <p>The same task drew the largest reply in the run: Fable at xhigh spent 10,204 output tokens on it. So the comparisons were repeated without it:</p>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Comparison</th><th class="n">All, without k-bizdays</th><th>Reading</th><th class="n">Coding, without k-bizdays</th><th>Reading</th></tr></thead>
+      <tbody>
+        <tr><td>Fable low ÷ Opus low</td><td class="n">0.87× (0.77–0.98)</td><td>not settled</td><td class="n">1.16× (0.98–1.40)</td><td>not settled</td></tr>
+        <tr><td>Fable medium ÷ Opus medium</td><td class="n">0.77× (0.71–0.83)</td><td>not settled</td><td class="n">0.94× (0.82–1.05)</td><td>about the same</td></tr>
+        <tr><td>Fable high ÷ Opus high</td><td class="n">0.95× (0.87–1.03)</td><td>about the same</td><td class="n">1.23× (1.06–1.42)</td><td>not settled</td></tr>
+        <tr><td>Fable xhigh ÷ Opus xhigh</td><td class="n">1.08× (0.97–1.20)</td><td><strong>about the same</strong> (was not settled)</td><td class="n">1.63× (1.41–1.91)</td><td>Fable more</td></tr>
+        <tr class="dflt"><td>Defaults: Fable high ÷ Opus medium</td><td class="n">1.04× (0.95–1.14)</td><td>about the same</td><td class="n">1.44× (1.25–1.64)</td><td><strong>not settled</strong> (was Fable more)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Without that task, Fable still uses about 1.4× Opus's tokens on coding at the defaults, but the lower end of the interval sits exactly on the 1.25 line, so by the plan's rule it's "not settled" rather than "Fable more". At xhigh, coding stays clearly "Fable more".</p>
+</section>
+
+<section>
+  <details>
+    <summary>Batches and the totals check</summary>
+    <div style="display:grid;gap:1rem">
+      <p class="small">Every batch ended with all 135 requests succeeded and none errored, expired or canceled. Turnaround, from the API's <code>created_at</code> to <code>ended_at</code>, was 1 m 18 s to 2 m 19 s. No request was refused or hit <code>max_tokens</code>.</p>
+      <pre>fable-low      135 rows  in   18,984  out     94,551  thinking     34,516  $1.9670  OK
+fable-medium   135 rows  in   18,984  out    100,163  thinking     43,021  $2.0792  OK
+fable-high     135 rows  in   18,984  out    135,455  thinking     71,140  $2.7850  OK
+fable-xhigh    135 rows  in   18,984  out    210,138  thinking    139,525  $4.2787  OK
+opus-low       135 rows  in   18,984  out    103,132  thinking     31,798  $1.0693  OK
+opus-medium    135 rows  in   18,984  out    125,481  thinking     48,996  $1.2928  OK
+opus-high      135 rows  in   18,984  out    135,960  thinking     56,724  $1.3976  OK
+opus-xhigh     135 rows  in   18,984  out    170,123  thinking     86,718  $1.7392  OK
+all           1080 rows, total $16.6087 vs report $16.6087: OK</pre>
+    </div>
+  </details>
+</section>
+
+<footer>
+  Code, prompts, keys and tests are in <code>experiments/fable-probe/v2/</code>: the plan in <code>PLAN.md</code>, full tables in <code>results/summary.md</code>, and one row per request in <code>results/requests.csv</code>. An earlier 20-prompt pilot (v1) used easy prompts that every configuration got right.
+</footer>
+
+</div>
+
+<script>
+const ROWS = [
+  ["Both at low",    0.88, 0.78, 1.00, 0.76, 0.66, 0.86, 1.20, 1.01, 1.45],
+  ["Both at medium", 0.78, 0.72, 0.85, 0.70, 0.65, 0.76, 0.97, 0.84, 1.12],
+  ["Both at high",   0.96, 0.89, 1.05, 0.84, 0.79, 0.89, 1.27, 1.09, 1.47],
+  ["Both at xhigh",  1.12, 0.99, 1.27, 0.89, 0.83, 0.95, 1.76, 1.46, 2.20],
+  ["Defaults: Fable high ÷ Opus medium", 1.06, 0.97, 1.17, 0.89, 0.84, 0.94, 1.49, 1.29, 1.73],
+];
+const PANELS = [["All 45 prompts", 1], ["Reasoning (30 prompts)", 4], ["Coding (15 prompts)", 7]];
+const LO = Math.log(0.5), HI = Math.log(2.5);
+const pos = x => ((Math.log(x) - LO) / (HI - LO) * 100).toFixed(2) + "%";
+const reading = (l, h) => l > 1.25 ? "more" : h < 0.8 ? "fewer" : (l >= 0.8 && h <= 1.25) ? "same" : "unsettled";
+const WORDS = { more: "Fable more", fewer: "Fable fewer", same: "about the same", unsettled: "not settled" };
+const TICKS = [[0.5, 1], [0.8, 0], [1, 0], [1.25, 0], [1.5, 1], [2, 0], [2.5, 1]];
+
+const fig = document.getElementById("forest");
+for (const [title, k] of PANELS) {
+  let html = `<div class="panel"><h3>${title}</h3>`;
+  for (const r of ROWS) {
+    const [g, l, h] = [r[k], r[k + 1], r[k + 2]];
+    const rd = reading(l, h);
+    const def = r[0].startsWith("Defaults");
+    html += `<div class="row${def ? " def" : ""}">
+      <div class="lab">${r[0]}</div>
+      <div class="track c-${rd}" role="img" aria-label="${r[0]}: ${g.toFixed(2)} times, interval ${l.toFixed(2)} to ${h.toFixed(2)}, ${WORDS[rd]}">
+        <div class="zone" style="left:${pos(0.8)};right:calc(100% - ${pos(1.25)})"></div>
+        <div class="one" style="left:${pos(1)}"></div>
+        <div class="ci" style="left:${pos(l)};right:calc(100% - ${pos(h)})"></div>
+        <div class="pt${rd === "unsettled" ? "" : " filled"}" style="left:${pos(g)}"></div>
+      </div>
+      <div class="val">${g.toFixed(2)}× <span class="muted">${l.toFixed(2)}–${h.toFixed(2)}</span><span class="rd c-${rd}">${WORDS[rd]}</span></div>
+    </div>`;
+  }
+  html += `<div class="axisrow"><div></div><div class="axis">${TICKS.map(([t, m]) =>
+    `<span class="${m ? "minor" : ""}" style="left:${pos(t)}">${t}×</span>`).join("")}</div><div></div></div></div>`;
+  fig.insertAdjacentHTML("beforeend", html);
+}
+
+const COSTS = [
+  ["fable", "Fable low", 700, 256, 2156, "135/135", 1.97, 0.0146],
+  ["fable", "Fable medium", 742, 319, 2146, "135/135", 2.08, 0.0154],
+  ["fable", "Fable high (default)", 1003, 527, 2858, "135/135", 2.79, 0.0206, 1],
+  ["fable", "Fable xhigh", 1557, 1034, 10204, "135/135", 4.28, 0.0317],
+  ["opus", "Opus low", 764, 236, 2206, "134/135", 1.07, 0.0080],
+  ["opus", "Opus medium (default)", 929, 363, 2646, "135/135", 1.29, 0.0096, 1],
+  ["opus", "Opus high", 1007, 420, 2965, "135/135", 1.40, 0.0104],
+  ["opus", "Opus xhigh", 1260, 642, 3801, "135/135", 1.74, 0.0129],
+];
+const maxCost = Math.max(...COSTS.map(c => c[6]));
+document.getElementById("costs").innerHTML = COSTS.map(([fam, name, out, th, mx, ok, cost, per, dflt]) =>
+  `<tr${dflt ? ' class="dflt"' : ""}>
+    <td><span class="swatch" style="background:var(--${fam})"></span>${name}</td>
+    <td class="n">${out.toLocaleString("en-US")}</td>
+    <td class="n">${th.toLocaleString("en-US")}</td>
+    <td class="n">${mx.toLocaleString("en-US")}</td>
+    <td>${ok}</td>
+    <td class="n">$${cost.toFixed(2)}<span class="bar" style="width:${(cost / maxCost * 4).toFixed(2)}rem;background:var(--${fam})"></span></td>
+    <td class="n">$${per.toFixed(4)}</td>
+  </tr>`).join("");
+</script>

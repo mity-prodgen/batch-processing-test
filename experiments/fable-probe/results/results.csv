@@ -1,0 +1,7 @@
+config,model,effort,requests,succeeded,refused,truncated,correct,thinking_median,thinking_p90,thinking_max,thinking_mean,thinking_total,input_tokens,output_tokens,batch_cost_usd,cost_per_right_usd,turnaround_s,batch_id
+fable-low,claude-fable-5-2,low,20,20,0,0,20,0.0,200,855,70.3,1407,2274,2434,0.057776,0.002889,92.0,msgbatch_012VBj1P6gV6zTFLAq38i7ME
+fable-medium,claude-fable-5-2,medium,20,20,0,0,20,0.0,200,849,68.2,1363,2274,2336,0.055816,0.002791,106.0,msgbatch_01Y7ekWi7x59x2YwvKqkcSnC
+fable-high,claude-fable-5-2,high,20,20,0,0,20,22.0,212,1336,131.6,2631,2274,2950,0.068096,0.003405,106.0,msgbatch_019sHzjj8AjQMs67Wm5Bndz3
+opus-low,claude-opus-5-5,low,20,20,0,0,20,0.0,56,755,60,1200,2274,3340,0.037948,0.001897,90.0,msgbatch_016Sx3L7PZ2fRa7xur7BPvqA
+opus-medium,claude-opus-5-5,medium,20,20,0,0,20,37.5,198,352,73.4,1468,2274,1769,0.022238,0.001112,95.0,msgbatch_01Co1i5QKgUs2cqxfNY2mMzb
+opus-high,claude-opus-5-5,high,20,20,0,0,20,43.5,240,596,109.2,2184,2274,3441,0.038958,0.001948,116.0,msgbatch_011Qk6iSVruDWpvfP1u9jW21

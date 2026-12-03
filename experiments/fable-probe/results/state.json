@@ -1,0 +1,128 @@
+{
+  "fable-low": {
+    "config": "fable-low",
+    "model": "claude-fable-5-2",
+    "family": "fable",
+    "effort": "low",
+    "status": "done",
+    "n": 20,
+    "batch_id": "msgbatch_012VBj1P6gV6zTFLAq38i7ME",
+    "submitted_at": "2026-12-02T19:22:16+00:00",
+    "final_status": "ended",
+    "counts": {
+      "canceled": 0,
+      "errored": 0,
+      "expired": 0,
+      "processing": 0,
+      "succeeded": 20
+    },
+    "observed_done_at": "2026-12-02T19:24:01+00:00",
+    "completed_at": "2026-12-02T19:23:48+00:00",
+    "completed_at_source": "provider"
+  },
+  "fable-medium": {
+    "config": "fable-medium",
+    "model": "claude-fable-5-2",
+    "family": "fable",
+    "effort": "medium",
+    "status": "done",
+    "n": 20,
+    "batch_id": "msgbatch_01Y7ekWi7x59x2YwvKqkcSnC",
+    "submitted_at": "2026-12-02T19:22:17+00:00",
+    "final_status": "ended",
+    "counts": {
+      "canceled": 0,
+      "errored": 0,
+      "expired": 0,
+      "processing": 0,
+      "succeeded": 20
+    },
+    "observed_done_at": "2026-12-02T19:24:36+00:00",
+    "completed_at": "2026-12-02T19:24:03+00:00",
+    "completed_at_source": "provider"
+  },
+  "fable-high": {
+    "config": "fable-high",
+    "model": "claude-fable-5-2",
+    "family": "fable",
+    "effort": "high",
+    "status": "done",
+    "n": 20,
+    "batch_id": "msgbatch_019sHzjj8AjQMs67Wm5Bndz3",
+    "submitted_at": "2026-12-02T19:22:17+00:00",
+    "final_status": "ended",
+    "counts": {
+      "canceled": 0,
+      "errored": 0,
+      "expired": 0,
+      "processing": 0,
+      "succeeded": 20
+    },
+    "observed_done_at": "2026-12-02T19:24:37+00:00",
+    "completed_at": "2026-12-02T19:24:03+00:00",
+    "completed_at_source": "provider"
+  },
+  "opus-low": {
+    "config": "opus-low",
+    "model": "claude-opus-5-5",
+    "family": "opus",
+    "effort": "low",
+    "status": "done",
+    "n": 20,
+    "batch_id": "msgbatch_016Sx3L7PZ2fRa7xur7BPvqA",
+    "submitted_at": "2026-12-02T19:22:18+00:00",
+    "final_status": "ended",
+    "counts": {
+      "canceled": 0,
+      "errored": 0,
+      "expired": 0,
+      "processing": 0,
+      "succeeded": 20
+    },
+    "observed_done_at": "2026-12-02T19:24:03+00:00",
+    "completed_at": "2026-12-02T19:23:48+00:00",
+    "completed_at_source": "provider"
+  },
+  "opus-medium": {
+    "config": "opus-medium",
+    "model": "claude-opus-5-5",
+    "family": "opus",
+    "effort": "medium",
+    "status": "done",
+    "n": 20,
+    "batch_id": "msgbatch_01Co1i5QKgUs2cqxfNY2mMzb",
+    "submitted_at": "2026-12-02T19:22:18+00:00",
+    "final_status": "ended",
+    "counts": {
+      "canceled": 0,
+      "errored": 0,
+      "expired": 0,
+      "processing": 0,
+      "succeeded": 20
+    },
+    "observed_done_at": "2026-12-02T19:24:04+00:00",
+    "completed_at": "2026-12-02T19:23:53+00:00",
+    "completed_at_source": "provider"
+  },
+  "opus-high": {
+    "config": "opus-high",
+    "model": "claude-opus-5-5",
+    "family": "opus",
+    "effort": "high",
+    "status": "done",
+    "n": 20,
+    "batch_id": "msgbatch_011Qk6iSVruDWpvfP1u9jW21",
+    "submitted_at": "2026-12-02T19:22:19+00:00",
+    "final_status": "ended",
+    "counts": {
+      "canceled": 0,
+      "errored": 0,
+      "expired": 0,
+      "processing": 0,
+      "succeeded": 20
+    },
+    "observed_done_at": "2026-12-02T19:24:38+00:00",
+    "completed_at": "2026-12-02T19:24:15+00:00",
+    "completed_at_source": "provider"
+  }
+}

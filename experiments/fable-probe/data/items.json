@@ -1,0 +1,107 @@
+{
+  "seed": 2026,
+  "per_task": 5,
+  "source": "experiments/thinking/data + data/tickets.jsonl",
+  "items": [
+    {
+      "id": "t-0840",
+      "task": "easy",
+      "family": "account"
+    },
+    {
+      "id": "t-0966",
+      "task": "easy",
+      "family": "general"
+    },
+    {
+      "id": "t-0452",
+      "task": "easy",
+      "family": "shipping"
+    },
+    {
+      "id": "t-0896",
+      "task": "easy",
+      "family": "technical"
+    },
+    {
+      "id": "t-0709",
+      "task": "easy",
+      "family": "billing"
+    },
+    {
+      "id": "h-120",
+      "task": "hard",
+      "family": "snail_well"
+    },
+    {
+      "id": "h-143",
+      "task": "hard",
+      "family": "potato_drying"
+    },
+    {
+      "id": "h-064",
+      "task": "hard",
+      "family": "successive_percent"
+    },
+    {
+      "id": "h-090",
+      "task": "hard",
+      "family": "average_speed"
+    },
+    {
+      "id": "h-164",
+      "task": "hard",
+      "family": "age_gap"
+    },
+    {
+      "id": "x-064",
+      "task": "harder",
+      "family": "river_current"
+    },
+    {
+      "id": "x-007",
+      "task": "harder",
+      "family": "base_rate"
+    },
+    {
+      "id": "x-045",
+      "task": "harder",
+      "family": "three_sets"
+    },
+    {
+      "id": "x-086",
+      "task": "harder",
+      "family": "handshakes"
+    },
+    {
+      "id": "x-056",
+      "task": "harder",
+      "family": "clock_angle"
+    },
+    {
+      "id": "c-042",
+      "task": "compute",
+      "family": "last_digits"
+    },
+    {
+      "id": "c-099",
+      "task": "compute",
+      "family": "recurrence_term"
+    },
+    {
+      "id": "c-059",
+      "task": "compute",
+      "family": "collatz_steps"
+    },
+    {
+      "id": "c-065",
+      "task": "compute",
+      "family": "grid_paths"
+    },
+    {
+      "id": "c-035",
+      "task": "compute",
+      "family": "days_between"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+config,model,effort,requests,succeeded,refused,truncated,correct,input_tokens,output_tokens,thinking_tokens,output_mean,output_median,output_p90,output_max,batch_cost_usd,cost_per_right_usd,cv_median,turnaround_s,batch_id
+fable-low,claude-fable-5-2,low,135,135,0,0,135,18984,94551,34516,700.4,588,1289,2156,1.966956,0.01457,0.0637,80.0,msgbatch_01DC1QCpAuMZuUMa4nmubQGg
+fable-medium,claude-fable-5-2,medium,135,135,0,0,135,18984,100163,43021,741.9,679,1281,2146,2.079196,0.015401,0.0872,79.0,msgbatch_01LMivkw9a1BCaegouMPw6hR
+fable-high,claude-fable-5-2,high,135,135,0,0,135,18984,135455,71140,1003.4,862,1893,2858,2.785036,0.02063,0.0771,78.0,msgbatch_01SjmmFnNQ374MWSWPmRxA6j
+fable-xhigh,claude-fable-5-2,xhigh,135,135,0,0,135,18984,210138,139525,1556.6,1174,2893,10204,4.278696,0.031694,0.0864,139.0,msgbatch_0134HGxdHLtF8VPJsg1z8pFh
+opus-low,claude-opus-5-5,low,135,135,0,0,134,18984,103132,31798,763.9,706,1217,2206,1.069288,0.00798,0.0679,138.0,msgbatch_01Wy1rV8ptt62dPD9YW6GmjX
+opus-medium,claude-opus-5-5,medium,135,135,0,0,135,18984,125481,48996,929.5,800,1558,2646,1.292778,0.009576,0.0816,134.0,msgbatch_01L2nHScfE5P81UChJ9kyjxQ
+opus-high,claude-opus-5-5,high,135,135,0,0,135,18984,135960,56724,1007.1,896,1573,2965,1.397568,0.010352,0.0786,126.0,msgbatch_01PL8116xCPgdXhkrMuAMJvR
+opus-xhigh,claude-opus-5-5,xhigh,135,135,0,0,135,18984,170123,86718,1260.2,1052,2238,3801,1.739198,0.012883,0.0906,137.0,msgbatch_01FTU76TpDVkM8THSZSPVoe4

@@ -137,7 +137,7 @@ def build_summary(results_dir: Path, prices: dict) -> str:
         "|---|---|---|---|---|",
         *(f"| {n} | `{p['model']}` | ${p['standard']['input']} / ${p['standard']['output']} "
           f"| ${p['batch']['input']} / ${p['batch']['output']} | {p['source']} |"
-          for n, p in prices.items()),
+          for n, p in prices.items() if n in state),  # only the providers this run used
         "",
     ]
     return "\n".join(lines)

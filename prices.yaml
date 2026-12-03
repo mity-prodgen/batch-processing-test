@@ -23,3 +23,17 @@ gemini:
   # Output price includes thinking tokens.
   standard: {input: 0.75, output: 3.75}
   batch: {input: 0.375, output: 1.875}
+
+# experiments/fable-probe only (the root harness above runs the three entries before these).
+# Checked against the pricing page on 2026-12-02. Thinking tokens are billed as output.
+anthropic-fable:
+  model: claude-fable-5-2
+  source: https://platform.claude.com/docs/en/about-claude/pricing
+  standard: {input: 8.00, output: 40.00}
+  batch: {input: 4.00, output: 20.00}
+
+anthropic-opus:
+  model: claude-opus-5-5
+  source: https://platform.claude.com/docs/en/about-claude/pricing
+  standard: {input: 4.00, output: 20.00}
+  batch: {input: 2.00, output: 10.00}

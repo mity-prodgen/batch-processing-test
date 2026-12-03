@@ -6,3 +6,7 @@ __pycache__/
 
 # experiment 2: raw per-request responses (~20 MB) stay local; see README
 experiments/thinking/results/raw/
+
+# fable probe: raw per-request responses stay local
+experiments/fable-probe/results/raw/
+experiments/fable-probe/v2/results/raw/

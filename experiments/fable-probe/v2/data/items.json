@@ -1,0 +1,321 @@
+{
+  "reasoning_seed": 52,
+  "repeats": 3,
+  "items": [
+    {
+      "id": "r-dice-1",
+      "kind": "reasoning",
+      "family": "dice_ways",
+      "key": 20993,
+      "user": "7 ordinary six-sided dice are rolled. The dice are distinguishable, so each of the 6^7 = 279,936 outcomes is a different ordered list of faces. In how many of these outcomes do the faces add up to exactly 22?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-dice-2",
+      "kind": "reasoning",
+      "family": "dice_ways",
+      "key": 125588,
+      "user": "8 ordinary six-sided dice are rolled. The dice are distinguishable, so each of the 6^8 = 1,679,616 outcomes is a different ordered list of faces. In how many of these outcomes do the faces add up to exactly 30?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-dice-3",
+      "kind": "reasoning",
+      "family": "dice_ways",
+      "key": 113688,
+      "user": "8 ordinary six-sided dice are rolled. The dice are distinguishable, so each of the 6^8 = 1,679,616 outcomes is a different ordered list of faces. In how many of these outcomes do the faces add up to exactly 25?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-jos-1",
+      "kind": "reasoning",
+      "family": "josephus",
+      "key": 78,
+      "user": "88 people stand in a circle, numbered 1 to 88 clockwise. Starting with person 1, count clockwise 1, 2, ..., 4; the person counted 4 leaves the circle, and counting starts again at 1 with the next person still in the circle. This repeats until one person is left. What is that person's number?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-jos-2",
+      "kind": "reasoning",
+      "family": "josephus",
+      "key": 3,
+      "user": "40 people stand in a circle, numbered 1 to 40 clockwise. Starting with person 1, count clockwise 1, 2, ..., 9; the person counted 9 leaves the circle, and counting starts again at 1 with the next person still in the circle. This repeats until one person is left. What is that person's number?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-jos-3",
+      "kind": "reasoning",
+      "family": "josephus",
+      "key": 51,
+      "user": "56 people stand in a circle, numbered 1 to 56 clockwise. Starting with person 1, count clockwise 1, 2, ..., 9; the person counted 9 leaves the circle, and counting starts again at 1 with the next person still in the circle. This repeats until one person is left. What is that person's number?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-grid-1",
+      "kind": "reasoning",
+      "family": "grid_two_blocks",
+      "key": 21547,
+      "user": "On a grid you walk from (0, 0) to (8, 9), each move going one unit right (x + 1) or one unit up (y + 1). The points (1, 7) and (4, 1) are blocked and cannot be visited. How many different routes are there?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-grid-2",
+      "kind": "reasoning",
+      "family": "grid_two_blocks",
+      "key": 6908,
+      "user": "On a grid you walk from (0, 0) to (10, 7), each move going one unit right (x + 1) or one unit up (y + 1). The points (3, 2) and (4, 1) are blocked and cannot be visited. How many different routes are there?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-grid-3",
+      "kind": "reasoning",
+      "family": "grid_two_blocks",
+      "key": 22347,
+      "user": "On a grid you walk from (0, 0) to (10, 8), each move going one unit right (x + 1) or one unit up (y + 1). The points (5, 4) and (8, 4) are blocked and cannot be visited. How many different routes are there?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-coprime-1",
+      "kind": "reasoning",
+      "family": "coprime_count",
+      "key": 4829,
+      "user": "How many integers from 1 to 15,393 inclusive have no common factor greater than 1 with 306?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-coprime-2",
+      "kind": "reasoning",
+      "family": "coprime_count",
+      "key": 7789,
+      "user": "How many integers from 1 to 14,992 inclusive have no common factor greater than 1 with 1617?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-coprime-3",
+      "kind": "reasoning",
+      "family": "coprime_count",
+      "key": 11406,
+      "user": "How many integers from 1 to 24,949 inclusive have no common factor greater than 1 with 525?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-fri13-1",
+      "kind": "reasoning",
+      "family": "friday_13",
+      "key": 66,
+      "user": "How many months from January 2017 through December 2054 (both included) have a Friday the 13th? Use the ordinary Gregorian calendar.\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-fri13-2",
+      "kind": "reasoning",
+      "family": "friday_13",
+      "key": 41,
+      "user": "How many months from January 1972 through December 1995 (both included) have a Friday the 13th? Use the ordinary Gregorian calendar.\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-fri13-3",
+      "kind": "reasoning",
+      "family": "friday_13",
+      "key": 44,
+      "user": "How many months from January 1961 through December 1986 (both included) have a Friday the 13th? Use the ordinary Gregorian calendar.\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-base-1",
+      "kind": "reasoning",
+      "family": "base_digit_sum",
+      "key": 25,
+      "user": "Write 25,765,545 in base 9. What is the sum of its digits (each digit taken as an ordinary number)?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-base-2",
+      "kind": "reasoning",
+      "family": "base_digit_sum",
+      "key": 27,
+      "user": "Write 94,603,612 in base 6. What is the sum of its digits (each digit taken as an ordinary number)?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-base-3",
+      "kind": "reasoning",
+      "family": "base_digit_sum",
+      "key": 33,
+      "user": "Write 76,506,393 in base 8. What is the sum of its digits (each digit taken as an ordinary number)?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-divsum-1",
+      "kind": "reasoning",
+      "family": "divisor_sum",
+      "key": 270816,
+      "user": "What is the sum of all positive divisors of 69,300, including 1 and 69,300 itself?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-divsum-2",
+      "kind": "reasoning",
+      "family": "divisor_sum",
+      "key": 170352,
+      "user": "What is the sum of all positive divisors of 49,500, including 1 and 49,500 itself?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-divsum-3",
+      "kind": "reasoning",
+      "family": "divisor_sum",
+      "key": 403200,
+      "user": "What is the sum of all positive divisors of 98,280, including 1 and 98,280 itself?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-parts-1",
+      "kind": "reasoning",
+      "family": "distinct_parts",
+      "key": 296,
+      "user": "In how many ways can 30 be written as a sum of distinct positive integers, ignoring order? A single number counts as a sum. (For example, 6 can be written 4 ways: 6, 5+1, 4+2 and 3+2+1.)\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-parts-2",
+      "kind": "reasoning",
+      "family": "distinct_parts",
+      "key": 760,
+      "user": "In how many ways can 37 be written as a sum of distinct positive integers, ignoring order? A single number counts as a sum. (For example, 6 can be written 4 ways: 6, 5+1, 4+2 and 3+2+1.)\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-parts-3",
+      "kind": "reasoning",
+      "family": "distinct_parts",
+      "key": 2304,
+      "user": "In how many ways can 46 be written as a sum of distinct positive integers, ignoring order? A single number counts as a sum. (For example, 6 can be written 4 ways: 6, 5+1, 4+2 and 3+2+1.)\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-stairs-1",
+      "kind": "reasoning",
+      "family": "stairs",
+      "key": 29100,
+      "user": "A staircase has 18 steps. Each move climbs 1, 2 or 3 steps, but two 3-step moves may never come directly one after the other. How many different sequences of moves end exactly on the top step?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-stairs-2",
+      "kind": "reasoning",
+      "family": "stairs",
+      "key": 313988,
+      "user": "A staircase has 22 steps. Each move climbs 1, 2 or 3 steps, but two 3-step moves may never come directly one after the other. How many different sequences of moves end exactly on the top step?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-stairs-3",
+      "kind": "reasoning",
+      "family": "stairs",
+      "key": 4888,
+      "user": "A staircase has 15 steps. Each move climbs 1, 2 or 3 steps, but two 3-step moves may never come directly one after the other. How many different sequences of moves end exactly on the top step?\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-tower-1",
+      "kind": "reasoning",
+      "family": "power_tower",
+      "key": 967,
+      "user": "What are the last three digits of 23^(7^3), where 7^3 is worked out first? Answer with the number those three digits form (for example, if it ends in ...042, the answer is 42).\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-tower-2",
+      "kind": "reasoning",
+      "family": "power_tower",
+      "key": 281,
+      "user": "What are the last three digits of 19^(6^2), where 6^2 is worked out first? Answer with the number those three digits form (for example, if it ends in ...042, the answer is 42).\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "r-tower-3",
+      "kind": "reasoning",
+      "family": "power_tower",
+      "key": 761,
+      "user": "What are the last three digits of 23^(6^4), where 6^4 is worked out first? Answer with the number those three digits form (for example, if it ends in ...042, the answer is 42).\n\nWork it out, then give the final answer on its own last line as ANSWER: <integer>"
+    },
+    {
+      "id": "k-merge",
+      "kind": "coding",
+      "family": "spec",
+      "key": null,
+      "user": "Write a Python function `merge_intervals(intervals)`. `intervals` is a list of [start, end]\npairs of integers with start <= end, in any order. Merge every pair of intervals that overlap\nor touch (an interval ending at 4 and one starting at 4 touch; one ending at 4 and one starting\nat 5 do not). Return a new list of [start, end] lists sorted by start. An empty input gives [].\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-duration",
+      "kind": "coding",
+      "family": "spec",
+      "key": null,
+      "user": "Write a Python function `parse_duration(s)` that converts a duration string to whole seconds.\nThe string is one or more parts written with no spaces, each a non-negative integer followed by\na unit: d (days), h (hours), m (minutes) or s (seconds). Units must appear in that order (d, h,\nm, s), each at most once, and are lower-case. Examples: \"1h30m\" -> 5400, \"45s\" -> 45,\n\"2d3s\" -> 172803, \"0s\" -> 0. Raise ValueError for anything else, including the empty string, an\nunknown or upper-case unit, units out of order, a repeated unit, a unit with no number, a\nnumber with no unit, spaces, or a sign.\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-lru",
+      "kind": "coding",
+      "family": "spec",
+      "key": null,
+      "user": "Write a Python class `LRUCache` with `__init__(self, capacity)` (capacity >= 1),\n`get(self, key)` and `put(self, key, value)`. `get` returns the value for key, or -1 if absent.\n`put` inserts or updates the key. Both `get` (on a hit) and `put` make the key the most recently\nused. When a `put` adds a new key and the cache already holds `capacity` keys, first remove the\nleast recently used key. Both operations should run in O(1) average time.\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-roman",
+      "kind": "coding",
+      "family": "spec",
+      "key": null,
+      "user": "Write a Python function `roman_to_int(s)` that converts a Roman numeral for a number from 1 to\n3999 to an int. Accept only the standard, shortest form (the one produced by the usual\nsubtractive rules: IV, IX, XL, XC, CD, CM), in upper case. Raise ValueError for anything else,\nfor example \"\", \"IIII\", \"IC\", \"VX\", \"IIV\", \"MMMM\", \"iv\" or \"XM\".\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-justify",
+      "kind": "coding",
+      "family": "spec",
+      "key": null,
+      "user": "Write a Python function `justify(words, width)` that lays out a list of words (each non-empty,\nno longer than width) into lines of exactly `width` characters. Put as many words on a line as\nfit with single spaces. On every line except the last, spread extra spaces as evenly as\npossible between the words; when they don't divide evenly, the leftmost gaps get more. A line\nwith one word is left-justified and padded with spaces on the right. The last line is\nleft-justified with single spaces and padded on the right. Return the list of lines.\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-topo",
+      "kind": "coding",
+      "family": "spec",
+      "key": null,
+      "user": "Write a Python function `topo_order(n, edges)`. Nodes are the integers 0 to n-1; `edges` is a\nlist of (a, b) pairs meaning a must come before b (duplicates may appear). Return the\nlexicographically smallest list containing every node once that respects all edges, comparing\nlists element by element. If no such order exists because of a cycle (including a self-loop),\nraise ValueError.\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-calc",
+      "kind": "coding",
+      "family": "spec",
+      "key": null,
+      "user": "Write a Python function `evaluate(expr)` that evaluates an arithmetic expression string and\nreturns an int. The expression has non-negative integer literals, the binary operators + - * /,\nparentheses, unary minus (e.g. \"-3\", \"2*-3\", \"-(1+2)\", \"--4\") and any amount of spaces. * and /\nbind tighter than + and -, and operators of equal precedence group left to right. / is integer\ndivision that truncates toward zero (7/-2 is -3). Dividing by zero raises ZeroDivisionError.\nDo not use eval or exec.\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-semver",
+      "kind": "coding",
+      "family": "spec",
+      "key": null,
+      "user": "Write a Python function `semver_compare(a, b)` that compares two Semantic Versioning 2.0.0\nstrings and returns -1, 0 or 1 (a < b, equal precedence, a > b). Follow the SemVer 2.0.0\nprecedence rules exactly: compare MAJOR.MINOR.PATCH numerically; a version with a pre-release\n(e.g. 1.0.0-alpha) is lower than the same version without one; pre-release identifiers are\ncompared dot by dot, numeric identifiers numerically, alphanumeric ones in ASCII order, numeric\nlower than alphanumeric, and a shorter list lower if all earlier identifiers are equal. Build\nmetadata (after +) is ignored. Inputs are valid SemVer strings.\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-median",
+      "kind": "coding",
+      "family": "spec",
+      "key": null,
+      "user": "Write a Python function `sliding_median(nums, k)` that returns the median of every window of k\nconsecutive numbers in the list nums, left to right, as a list of floats (1 <= k <= len(nums)).\nFor even k the median is the mean of the two middle values. It should handle len(nums) up to\n100,000 with k up to 10,000 in a few seconds.\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-dijkstra",
+      "kind": "coding",
+      "family": "spec",
+      "key": null,
+      "user": "Write a Python function `shortest_path(graph, start, goal)`. `graph` is a dict mapping each node\nname (a string) to a list of (neighbor, weight) pairs for directed edges, with positive integer\nweights; a node may appear only as a neighbor. Return (cost, path), where path is the list of\nnodes from start to goal on a cheapest route. If several routes have the same lowest cost,\nreturn the one whose path list is smallest in Python's list ordering. If goal can't be reached,\nreturn (None, []). If start == goal, return (0, [start]).\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-bsearch",
+      "kind": "coding",
+      "family": "fix",
+      "key": null,
+      "user": "This function should return the index of the first occurrence of `target` in the sorted list\n`nums`, or -1 if target is not in the list. It has a bug. Find and fix it.\n\n```python\ndef find_first(nums, target):\n    lo, hi = 0, len(nums)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] <= target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo if lo < len(nums) and nums[lo] == target else -1\n```\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-csv",
+      "kind": "coding",
+      "family": "fix",
+      "key": null,
+      "user": "This function should split one line of CSV into its fields. Fields are separated by commas. A\nfield may be wrapped in double quotes; inside quotes a comma is part of the field and two\ndouble quotes (\"\") stand for one double-quote character. Everything else, including spaces, is\nkept as it is, and an empty line is one empty field. The function has a bug. Find and fix it.\n\n```python\ndef parse_csv_line(line):\n    fields, cur, in_quotes = [], \"\", False\n    for ch in line:\n        if ch == '\"':\n            in_quotes = not in_quotes\n        elif ch == \",\" and not in_quotes:\n            fields.append(cur)\n            cur = \"\"\n        else:\n            cur += ch\n    fields.append(cur)\n    return fields\n```\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-bizdays",
+      "kind": "coding",
+      "family": "fix",
+      "key": null,
+      "user": "This function should return the date that is n business days after `start` (n >= 0). Business\ndays are Monday to Friday, excluding any date in the set `holidays`. With n = 0 it returns\nstart if start is a business day, otherwise the next business day. It has bugs. Find and fix\nthem.\n\n```python\nfrom datetime import date, timedelta\n\ndef add_business_days(start, n, holidays):\n    d = start\n    while n > 0:\n        d += timedelta(days=1)\n        if d.weekday() < 5:\n            n -= 1\n    return d\n```\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-flatten",
+      "kind": "coding",
+      "family": "fix",
+      "key": null,
+      "user": "This function should flatten nested dicts and lists into one dict with dotted keys: a dict\nvalue adds \".key\", a list element adds \".index\", and anything else is a leaf. An empty dict or\nempty list is itself a leaf (kept as {} or []). Keys are strings. For example\n{\"a\": {\"b\": 1, \"c\": [2, {\"d\": 3}]}, \"e\": []} becomes {\"a.b\": 1, \"a.c.0\": 2, \"a.c.1.d\": 3, \"e\": []}.\nIt has bugs. Find and fix them.\n\n```python\ndef flatten(d, prefix=\"\"):\n    out = {}\n    for k, v in d.items():\n        key = prefix + \".\" + k if prefix else k\n        if isinstance(v, dict):\n            out.update(flatten(v, key))\n        elif isinstance(v, list):\n            for i, x in enumerate(v):\n                out[key + \".\" + str(i)] = x\n        else:\n            out[key] = v\n    return out\n```\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    },
+    {
+      "id": "k-topwords",
+      "kind": "coding",
+      "family": "fix",
+      "key": null,
+      "user": "This function should return the k most frequent words in a text as a list of (word, count)\npairs. Words are runs of the letters a-z, compared case-insensitively and returned in lower\ncase; an apostrophe between two letters is part of the word (don't, o'clock), but an apostrophe\nat the start or end of a word is not. Sort by count, highest first, and break ties\nalphabetically. It has bugs. Find and fix them.\n\n```python\nimport re\nfrom collections import Counter\n\ndef top_k_words(text, k):\n    words = re.findall(r\"[a-z']+\", text.lower())\n    return Counter(words).most_common(k)\n```\n\nReply with the complete code (the function or class plus any imports it needs) in a single ```python code block."
+    }
+  ]
+}
