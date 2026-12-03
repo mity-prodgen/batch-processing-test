@@ -134,6 +134,7 @@ The prompt is identical for every provider: a one-sentence system instruction pl
 
 ```
 experiments/thinking/   experiment 2 (see below): run.py, configs.py, tasks.py, analyze.py, *_dataset.py, checks/
+experiments/fable-probe/ experiment 3 (see below): v1 pilot (probe.py) and v2 (v2/probe2.py, PLAN.md, checks/)
 run.py         orchestration: estimate, confirm, sync sample, submit, poll, save
 providers.py   the three provider clients and the shared prompt
 report.py      summary.md from recorded results + prices.yaml
@@ -274,6 +275,48 @@ regenerates `experiments/thinking/data/hard.jsonl` (likewise `harder_dataset.py`
 | `raw/<config>/<task>_{batch,sync}.jsonl` | one line per request: reply, parsed answer, key, grade, token split, truncation flag, raw provider response. **Not in git** (about 20 MB); it is recreated by rerunning the experiment, and `report` and `checks/verify_totals.py` need it |
 | `estimate.json` | the pre-submission estimate from the sync samples |
 | `state.json` | batch ids, submission and completion timestamps, final status per config x task |
+
+## Experiment 3: does Fable 5.2 spend more tokens than Opus 5.5?
+
+Code and outputs live in [`experiments/fable-probe/`](experiments/fable-probe/). It reuses
+experiment 2's batch harness and the root `prices.yaml`.
+
+- **v1** ([README](experiments/fable-probe/README.md)): a 20-prompt pilot at three effort
+  levels. Every setting got every prompt right, so it couldn't separate the models.
+- **v2** ([README](experiments/fable-probe/v2/README.md), [PLAN.md](experiments/fable-probe/v2/PLAN.md)):
+  - Models: `claude-fable-5-2` and `claude-opus-5-5` at `output_config.effort` low, medium,
+    high and xhigh.
+  - Prompts: 45 (30 reasoning problems with keys checked two ways, 15 Python tasks graded by
+    hidden tests), each run 3 times.
+  - 1,080 batch requests in all.
+  - The design and the rule for reading the results were fixed before the run.
+
+### Results (v2, run of 2026-12-02)
+
+Fable ÷ Opus output tokens per prompt (thinking included): the geometric mean of per-prompt
+ratios, with a 95% bootstrap interval. Full tables are in
+[`experiments/fable-probe/v2/results/summary.md`](experiments/fable-probe/v2/results/summary.md).
+
+| Comparison | All 45 prompts | Coding (15) | Reasoning (30) |
+|---|---|---|---|
+| Both at low | 0.88× (0.78–1.00) | 1.20× (1.01–1.45) | 0.76× (0.66–0.86) |
+| Both at medium | 0.78× (0.72–0.85) | 0.97× (0.84–1.12) | 0.70× (0.65–0.76) |
+| Both at high | 0.96× (0.89–1.05) | 1.27× (1.09–1.47) | 0.84× (0.79–0.89) |
+| Both at xhigh | 1.12× (0.99–1.27) | 1.76× (1.46–2.20) | 0.89× (0.83–0.95) |
+| **Defaults: Fable high ÷ Opus medium** | **1.06× (0.97–1.17)** | **1.49× (1.29–1.73)** | 0.89× (0.84–0.94) |
+
+- **Overall and on reasoning, Fable used about the same or fewer tokens.** On coding it used
+  more, and the gap grew with effort. At the defaults that's about 3× the cost per coding
+  prompt, since Fable's price per token is double.
+- **Accuracy was at the ceiling:** 1,079 of 1,080 runs were correct. So this measures token
+  use and cost, not which model is better on harder work.
+- **Spend:** $16.61 in batches plus $1.20 for the sync sample. Each batch finished in 1–2.5
+  minutes, and every request succeeded.
+- **One coding test assertion was wrong.** It was removed after the run and every reply was
+  regraded. The disclosure and a sensitivity table are in the summary.
+- **Checks:** before submitting, an offline dry run checked the pipeline against synthetic
+  data. After the run, all totals were recomputed from the raw API responses and matched.
+  The scripts are in [`experiments/fable-probe/v2/checks/`](experiments/fable-probe/v2/checks/).
 
 ## License
 

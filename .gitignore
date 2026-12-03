@@ -10,3 +10,5 @@ experiments/thinking/results/raw/
 # fable probe: raw per-request responses stay local
 experiments/fable-probe/results/raw/
 experiments/fable-probe/v2/results/raw/
+# article drafting material (brief + images) stays local
+experiments/fable-probe/article/
