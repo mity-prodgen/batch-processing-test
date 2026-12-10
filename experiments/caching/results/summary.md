@@ -1,8 +1,8 @@
 # Does prompt caching stack with the batch discount?
 
-Generated 2026-12-09T21:58:48-08:00 from the raw per-request JSONL in `results/raw/`. Same 1,000 tickets as the first run, each preceded by a ~5,000-token labeling guide (`data/guidelines.md`).
+Generated 2026-12-09T22:06:43-08:00 from the raw per-request JSONL in `results/raw/`. Same 1,000 tickets as the first run, each preceded by a ~5,000-token labeling guide (`data/guidelines.md`).
 
-**Every dollar figure in this file is computed from provider-reported usage times list prices.** It is not what was billed. Billed amounts go in the section "Billed amounts" below.
+**Every dollar figure in this file is computed from provider-reported usage times list prices.** The section "Billed amounts" compares it with what each provider billed.
 
 ## Findings
 
@@ -10,7 +10,11 @@ Generated 2026-12-09T21:58:48-08:00 from the raw per-request JSONL in `results/r
 - **OpenAI (`gpt-5.4-mini`): yes, the cache rate shows up on top of batch in usage.** cache: 997/1,000 requests hit, input cost -85% vs control, 92.3% below standard uncached; prewarm: 997/1,000 requests hit, input cost -85% vs control, 92.2% below standard uncached.
 - **Gemini (`gemini-3.8-flash`): only marginally: few batch requests hit the cache.** implicit: 133/1,000 requests hit, input cost -7% vs control, 53.5% below standard uncached.
 
-All of the above is computed from usage. Whether each bill applied the cache rate on top of batch is for the "Billed amounts" section.
+All of the above is computed from usage. Checked against each provider's billing dashboard (details under "Billed amounts"):
+
+- **Anthropic (`claude-haiku-4-5`):** Confirmed. Billed $3.81 vs $3.8142 computed; every token count matches. Without the batch discount on cache reads the day would be ~$4.66, without the cache discount ~$11.43.
+- **OpenAI (`gpt-5.4-mini`):** Confirmed. Billed $1.66 vs $2.5716 computed; every request and token matches. The gap is 481 requests that ran in the free "Data sharing incentive tier". Without the cache discount the bill would be ~$5.00 even with that allowance.
+- **Gemini (`gemini-3.8-flash`):** Open. Cloud Billing so far shows only the sync sample ($0.08, matching exactly); the two batches ($4.17 at batch rates, $8.34 at standard) have not posted yet.
 
 Observations from the run:
 

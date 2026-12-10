@@ -3,6 +3,8 @@
 # Leave a value as null until it has been read off the dashboard.
 
 anthropic:
+  verdict: >-
+    Confirmed. Billed $3.81 vs $3.8142 computed; every token count matches. Without the batch discount on cache reads the day would be ~$4.66, without the cache discount ~$11.43.
   source: "Anthropic Console: Usage > Token usage (hourly, UTC) and the cost page, read 2026-12-10"
   window: "2026-12-10 02:00-03:00 UTC"
   tokens:            # all of this experiment's Anthropic traffic, batch and standard together
@@ -23,6 +25,8 @@ anthropic:
     the batch discount.
 
 openai:
+  verdict: >-
+    Confirmed. Billed $1.66 vs $2.5716 computed; every request and token matches. The gap is 481 requests that ran in the free "Data sharing incentive tier". Without the cache discount the bill would be ~$5.00 even with that allowance.
   source: "OpenAI platform: cost page (Dec 10) and Usage > Batch tab, read 2026-12-10"
   window: "2026-12-10 (day as shown on the dashboard)"
   tokens: null       # the Batch tab does not split cached from uncached input
@@ -46,6 +50,8 @@ openai:
     no dashboard view seen splits cached from uncached input.
 
 gemini:
+  verdict: >-
+    Open. Cloud Billing so far shows only the sync sample ($0.08, matching exactly); the two batches ($4.17 at batch rates, $8.34 at standard) have not posted yet.
   source: "Google Cloud Billing > Reports by SKU (Gemini API), read 2026-12-10; also AI Studio usage"
   window: "Dec 10 billing report"
   tokens: null

@@ -349,8 +349,8 @@ baseline.
 ### Results (run of 2026-12-10 UTC)
 
 Nine of the ten batches ran; every request succeeded. Costs are **computed from
-provider-reported usage** at list batch prices, not billed amounts (the summary has a
-section for the dashboard figures). Full tables, batch ids and times are in
+provider-reported usage** at list batch prices; the billing check below compares them with
+the dashboards. Full tables, batch ids and times are in
 [`experiments/caching/results/summary.md`](experiments/caching/results/summary.md).
 
 | Provider | Arm | Requests reading from cache | Prefix tokens from cache | Batch cost | vs standard, no cache |
@@ -388,6 +388,25 @@ cache rate, because Google's batch page and pricing page disagree on which appli
 - **Spend:** $10.51 in batches plus $0.13 for the sync samples and pre-warm requests, about
   $10.64 (computed from usage). The same nine batches at Gemini's 2027 rates: $14.68.
 
+**Billing check** (dashboard figures in
+[`results/billing.yaml`](experiments/caching/results/billing.yaml)):
+
+| Provider | Billed | Computed from usage | Dashboard tokens vs our usage | Verdict |
+|---|---|---|---|---|
+| Anthropic | $3.81 | $3.81 | every token type matches | cache rate billed on top of batch |
+| OpenAI | $1.66 | $2.57 | every request and token matches | cache rate billed on top of batch; the gap is 481 requests in the free "Data sharing incentive tier" |
+| Gemini | $0.08 so far | $4.25 | sync sample matches | open: the batch charges have not posted yet |
+
+- **Anthropic:** without the batch discount on cache reads the day would have cost about
+  $4.66; without any cache discount, about $11.43.
+- **OpenAI:** 481 of 3,021 requests (2.49M input tokens, just under the free daily
+  allowance for mini models) ran in the incentive tier; counting those as free gives
+  $1.63-1.66. Without the cache discount the bill would have been about $5.00 even with the
+  allowance. No dashboard view splits cached from uncached input, so the exact cached rate
+  isn't visible.
+- **Gemini:** Cloud Billing shows only the 20 sync requests ($0.08, matching to the token).
+  The two batches should come to $4.17 at batch rates or $8.34 at standard rates.
+
 ### Verification
 
 `checks/verify_totals.py` re-reads every raw batch file, takes tokens from each provider's
@@ -417,7 +436,8 @@ reference-code salt, so it can't hit an old run's cache).
 
 | File | Contents |
 |---|---|
-| `summary.md` | findings, per-arm hit rates, tokens and costs, Gemini four ways, sync baseline, batch ids and times, a table for billed amounts, and the doc lines quoted |
+| `summary.md` | findings, per-arm hit rates, tokens and costs, Gemini four ways, sync baseline, batch ids and times, billed amounts vs dashboards, and the doc lines quoted |
+| `billing.yaml` | figures copied by hand from each provider's billing dashboard; `summary.md` compares them with usage |
 | `results.csv` | one row per arm, for charting and for `verify_totals.py` |
 | `raw/<provider>/<arm>_batch.jsonl` | one line per request: reply, label, token split (uncached, cache read, cache write by TTL, output) and the raw provider response. **Not in git** (about 10 MB) |
 | `raw/<provider>/sync.jsonl`, `<arm>_prewarm.jsonl` | the sync sample and the warm-up requests, same format |

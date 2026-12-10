@@ -137,7 +137,7 @@ def collect(rd: Path) -> dict:
                                "std_cached_2027": cost(prov, ss, rates(prices, prov, "standard", "2027")),
                                "latency": statistics.median(r["latency_s"] for r in sok) if sok else None,
                                "meta": (st.get("sync") or {}).get(prov, {})}}
-    return {"state": st, "data": data, "prices": prices}
+    return {"state": st, "data": data, "prices": prices, "rd": rd}
 
 
 def results_csv(c: dict) -> str:
@@ -224,8 +224,15 @@ def findings(c: dict) -> list[str]:
                    if best["hit_requests"] >= 0.5 * best["ok"] else
                    "only marginally: few batch requests hit the cache")
         out.append(f"- **{PROV_NAME[prov]}: {verdict}.** " + "; ".join(parts) + ".")
-    out += ["", "All of the above is computed from usage. Whether each bill applied the cache "
-            "rate on top of batch is for the \"Billed amounts\" section.", "",
+    out += ["", "All of the above is computed from usage. Checked against each provider's "
+            "billing dashboard (details under \"Billed amounts\"):", ""]
+    import yaml
+    bp = c["rd"] / "billing.yaml"
+    bill = (yaml.safe_load(bp.read_text()) if bp.exists() else None) or {}
+    for prov in c["data"]:
+        v = (bill.get(prov) or {}).get("verdict")
+        out.append(f"- **{PROV_NAME[prov]}:** {v or 'not yet checked against the dashboard.'}")
+    out += ["",
             "Observations from the run:", "", RUN_NOTES.format(retries=retry_text(c["state"])), ""]
     return out
 
@@ -240,8 +247,8 @@ def build(rd: Path | None = None) -> str:
          "per-request JSONL in `results/raw/`. Same 1,000 tickets as the first run, each "
          "preceded by a ~5,000-token labeling guide (`data/guidelines.md`).", "",
          "**Every dollar figure in this file is computed from provider-reported usage times "
-         "list prices.** It is not what was billed. Billed amounts go in the section "
-         "\"Billed amounts\" below.", ""]
+         "list prices.** The section \"Billed amounts\" compares it with what each provider "
+         "billed.", ""]
 
     L += findings(c)
 
