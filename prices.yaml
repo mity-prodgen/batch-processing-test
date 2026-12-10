@@ -37,3 +37,43 @@ anthropic-opus:
   source: https://platform.claude.com/docs/en/about-claude/pricing
   standard: {input: 4.00, output: 20.00}
   batch: {input: 2.00, output: 10.00}
+
+# ---------------------------------------------------------------------------------------
+# experiments/caching only: prompt-caching rates, USD per 1M tokens. Checked 2026-12-08.
+# The entries above are unchanged; these add cache rates for the same three models.
+cache:
+  anthropic:
+    model: claude-haiku-4-5
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    # Listed (standard): base $1, 5m write $1.25, 1h write $2, hit $0.10, output $5.
+    standard: {write_5m: 1.25, write_1h: 2.00, read: 0.10}
+    # Not listed as prices. The pricing page says the cache "multipliers stack with other
+    # pricing modifiers, including the Batch API discount", so these are 50% of standard.
+    batch: {write_5m: 0.625, write_1h: 1.00, read: 0.05}
+  openai:
+    model: gpt-5.4-mini
+    source: https://developers.openai.com/api/docs/pricing
+    # Listed in both the Standard and the Batch table ("Cached input" column).
+    # No cache-write price is listed for this model.
+    standard: {read: 0.075}
+    batch: {read: 0.0375}
+  gemini:
+    model: gemini-3.8-flash
+    source: https://aistudio.google.com/docs/pricing
+    # Rates "through December 31, 2026". The Batch tab lists its own context-caching row
+    # (0.0375), but the batch-api page says a batch cache hit pays "the standard context
+    # caching rates" (0.075). Both are reported; `batch_alt` holds the second reading.
+    standard: {read: 0.075, storage_per_hour: 0.50}
+    batch: {read: 0.0375, storage_per_hour: 0.50}
+    batch_alt: {read: 0.075}
+
+# gemini-3.8-flash rates "starting January 1, 2027" (every line doubles).
+gemini-2027:
+  model: gemini-3.8-flash
+  source: https://aistudio.google.com/docs/pricing
+  standard: {input: 1.50, output: 7.50}
+  batch: {input: 0.75, output: 3.75}
+  cache:
+    standard: {read: 0.15, storage_per_hour: 1.00}
+    batch: {read: 0.075, storage_per_hour: 1.00}
+    batch_alt: {read: 0.15}

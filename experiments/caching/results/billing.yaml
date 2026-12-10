@@ -1,0 +1,63 @@
+# Figures copied by hand from each provider's dashboard. summarize.py reads this file and
+# compares it with the usage recorded in results/raw/ (batch + sync sample + pre-warm).
+# Leave a value as null until it has been read off the dashboard.
+
+anthropic:
+  source: "Anthropic Console: Usage > Token usage (hourly, UTC) and the cost page, read 2026-12-10"
+  window: "2026-12-10 02:00-03:00 UTC"
+  tokens:            # all of this experiment's Anthropic traffic, batch and standard together
+    input_uncached: 5765790
+    cache_read: 17041399
+    cache_write_5m: 11299
+    cache_write_1h: 16953
+    output: 16084
+  tokens_by_tier:    # dashboard totals per tier, all token types
+    batch: 22732215
+    standard: 119310
+  billed_usd: 3.81   # Console cost page, Dec 10 (shown to the cent)
+  notes: >-
+    The Console shows $3.81 for Dec 10, the computed $3.8142 rounded to the cent. Had the
+    16.93M batch cache-read tokens been billed at the standard cache rate ($0.10/M) instead
+    of the batch-discounted one ($0.05/M), the day would show about $4.66; billed as plain
+    batch input ($0.50/M), about $11.43. So Anthropic billed the cache discount on top of
+    the batch discount.
+
+openai:
+  source: "OpenAI platform: cost page (Dec 10) and Usage > Batch tab, read 2026-12-10"
+  window: "2026-12-10 (day as shown on the dashboard)"
+  tokens: null       # the Batch tab does not split cached from uncached input
+  tokens_by_tier:    # Usage > Batch tab: "Batch" and "Not batched" rows
+    batch: {requests: 3000, input_total: 15557925, output: 12012}
+    standard: {requests: 21, input_total: 108871, output: 84}
+  billed_usd: 1.66
+  notes: >-
+    The dashboard shows $1.66 against $2.5716 computed at list prices. The usage page's
+    Batch tab matches every request and token (table above). Its Processing tiers tab
+    explains the gap: 481 of the 3,021 requests (2,494,111 input + 1,924 output tokens) ran
+    in the "Data sharing incentive tier", the rest (2,540 requests, 13,172,685 input,
+    10,172 output) in "default"; the two add up exactly to the recorded totals. The
+    incentive tier is very likely OpenAI's complimentary daily tokens for organizations
+    that share data (its size, just under 2.5M tokens, matches that allowance's cap for
+    mini models; the terms were not checked here). If those 481 requests were free and all
+    from the control batch (submitted first, at 02:24 UTC), the bill would be $1.63; $1.66
+    corresponds to about 464 control and 17 cached-arm requests being free. Without a cache
+    discount the bill would be about $5.00 even with that allowance, so OpenAI did bill the
+    cached-input rate on top of batch. The exact rate on the cached tokens is not visible:
+    no dashboard view seen splits cached from uncached input.
+
+gemini:
+  source: "Google Cloud Billing > Reports by SKU (Gemini API), read 2026-12-10; also AI Studio usage"
+  window: "Dec 10 billing report"
+  tokens: null
+  tokens_by_tier:    # Cloud Billing SKUs; only the sync sample appears so far
+    standard: {input_uncached: 102487, cache_read: 6850, output: 1268}
+  billed_usd: null   # batches not yet on the bill; sync sample alone billed $0.08
+  notes: >-
+    PARTIAL. Cloud Billing lists three SKUs for gemini-3.8-flash, all matching the 20-request
+    sync sample exactly: input 102,487, cached input 6,850, output 1,268, subtotal $0.08
+    (computed $0.0821). The two batches (2,000 requests, ~10.9M input; $4.17 computed at batch
+    rates, $8.34 at standard) do not appear yet: either batch charges post later, or they sit
+    under another date or SKU. AI Studio's usage view ("1 Day") showed 37 requests and 118,490
+    input tokens, 17 requests and 9,153 tokens more than the sync sample; that extra traffic
+    was not billed. No context-cache storage SKU appears, as expected (no explicit cache was
+    ever created).

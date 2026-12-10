@@ -1,0 +1,219 @@
+{
+  "nonce": "efeb8127",
+  "models": {
+    "anthropic": "claude-haiku-4-5",
+    "openai": "gpt-5.4-mini",
+    "gemini": "gemini-3.8-flash"
+  },
+  "sync": {
+    "anthropic": {
+      "started_at": "2026-12-10T02:06:54+00:00",
+      "ended_at": "2026-12-10T02:08:48+00:00",
+      "n": 20
+    },
+    "openai": {
+      "started_at": "2026-12-10T02:06:53+00:00",
+      "ended_at": "2026-12-10T02:09:08+00:00",
+      "n": 20
+    },
+    "gemini": {
+      "started_at": "2026-12-10T02:06:53+00:00",
+      "ended_at": "2026-12-10T02:10:19+00:00",
+      "n": 20
+    }
+  },
+  "batches": {
+    "anthropic/control": {
+      "model": "claude-haiku-4-5",
+      "arm": "control",
+      "n": 1000,
+      "local_submit_started": "2026-12-10T02:14:31+00:00",
+      "batch_id": "msgbatch_011swy733Hk5iRHu3e3mvdCb",
+      "submitted_at": "2026-12-10T02:16:44+00:00",
+      "status": "done",
+      "local_submitted_at": "2026-12-10T02:16:44+00:00",
+      "final_status": "ended",
+      "counts": {
+        "canceled": 0,
+        "errored": 0,
+        "expired": 0,
+        "processing": 0,
+        "succeeded": 1000
+      },
+      "completed_at": "2026-12-10T02:20:23+00:00",
+      "observed_done_at": "2026-12-10T02:35:28+00:00"
+    },
+    "anthropic/cache-5m": {
+      "model": "claude-haiku-4-5",
+      "arm": "cache-5m",
+      "n": 1000,
+      "local_submit_started": "2026-12-10T02:16:44+00:00",
+      "batch_id": "msgbatch_01V4LNioAW3C5NoKgsKeyPf6",
+      "submitted_at": "2026-12-10T02:19:53+00:00",
+      "status": "done",
+      "local_submitted_at": "2026-12-10T02:19:53+00:00",
+      "final_status": "ended",
+      "counts": {
+        "canceled": 0,
+        "errored": 0,
+        "expired": 0,
+        "processing": 0,
+        "succeeded": 1000
+      },
+      "completed_at": "2026-12-10T02:22:29+00:00",
+      "observed_done_at": "2026-12-10T02:35:50+00:00"
+    },
+    "anthropic/cache-1h": {
+      "model": "claude-haiku-4-5",
+      "arm": "cache-1h",
+      "n": 1000,
+      "local_submit_started": "2026-12-10T02:19:53+00:00",
+      "batch_id": "msgbatch_01R3jTtZW2KXZL1busFqMK1u",
+      "submitted_at": "2026-12-10T02:21:44+00:00",
+      "status": "done",
+      "local_submitted_at": "2026-12-10T02:21:44+00:00",
+      "final_status": "ended",
+      "counts": {
+        "canceled": 0,
+        "errored": 0,
+        "expired": 0,
+        "processing": 0,
+        "succeeded": 1000
+      },
+      "completed_at": "2026-12-10T02:24:27+00:00",
+      "observed_done_at": "2026-12-10T02:35:55+00:00"
+    },
+    "anthropic/prewarm-1h": {
+      "model": "claude-haiku-4-5",
+      "arm": "prewarm-1h",
+      "n": 1000,
+      "prewarm": {
+        "at": "2026-12-10T02:21:46+00:00",
+        "status": "succeeded",
+        "cache_read": 0,
+        "cache_write": 5651,
+        "input_total": 5667,
+        "output": 4,
+        "request_id": "msg_011ChsFKCqHDH1pyFNsmswby"
+      },
+      "local_submit_started": "2026-12-10T02:21:46+00:00",
+      "batch_id": "msgbatch_01C18KFsra7eKYQse13vQRM4",
+      "submitted_at": "2026-12-10T02:23:53+00:00",
+      "status": "done",
+      "local_submitted_at": "2026-12-10T02:23:53+00:00",
+      "final_status": "ended",
+      "counts": {
+        "canceled": 0,
+        "errored": 0,
+        "expired": 0,
+        "processing": 0,
+        "succeeded": 1000
+      },
+      "completed_at": "2026-12-10T02:26:40+00:00",
+      "observed_done_at": "2026-12-10T02:36:20+00:00"
+    },
+    "openai/control": {
+      "model": "gpt-5.4-mini",
+      "arm": "control",
+      "n": 1000,
+      "local_submit_started": "2026-12-10T02:23:53+00:00",
+      "batch_id": "batch_6b1a0d6e9b048190a92ea80ae0ee4900",
+      "submitted_at": "2026-12-10T02:24:46+00:00",
+      "status": "done",
+      "local_submitted_at": "2026-12-10T02:24:46+00:00",
+      "final_status": "completed",
+      "counts": {
+        "completed": 1000,
+        "failed": 0,
+        "total": 1000
+      },
+      "completed_at": "2026-12-10T02:26:47+00:00",
+      "observed_done_at": "2026-12-10T02:37:12+00:00"
+    },
+    "openai/cache": {
+      "model": "gpt-5.4-mini",
+      "arm": "cache",
+      "n": 1000,
+      "local_submit_started": "2026-12-10T02:24:46+00:00",
+      "batch_id": "batch_6b1a0e6860688190b718b556dcfe7fe2",
+      "submitted_at": "2026-12-10T02:28:56+00:00",
+      "status": "done",
+      "local_submitted_at": "2026-12-10T02:28:56+00:00",
+      "final_status": "completed",
+      "counts": {
+        "completed": 1000,
+        "failed": 0,
+        "total": 1000
+      },
+      "completed_at": "2026-12-10T02:31:13+00:00",
+      "observed_done_at": "2026-12-10T02:37:17+00:00"
+    },
+    "openai/prewarm": {
+      "model": "gpt-5.4-mini",
+      "arm": "prewarm",
+      "n": 1000,
+      "prewarm": {
+        "at": "2026-12-10T02:28:59+00:00",
+        "status": "succeeded",
+        "cache_read": 0,
+        "cache_write": 0,
+        "input_total": 5175,
+        "output": 4,
+        "request_id": "chatcmpl-EtOBuIHXiZHBwt1koWoLpidEZ8Y4h"
+      },
+      "local_submit_started": "2026-12-10T02:28:59+00:00",
+      "batch_id": "batch_6b1a0eb8e08c81908f599ebf4d674007",
+      "submitted_at": "2026-12-10T02:30:16+00:00",
+      "status": "done",
+      "local_submitted_at": "2026-12-10T02:30:16+00:00",
+      "final_status": "completed",
+      "counts": {
+        "completed": 1000,
+        "failed": 0,
+        "total": 1000
+      },
+      "completed_at": "2026-12-10T02:32:31+00:00",
+      "observed_done_at": "2026-12-10T02:37:18+00:00"
+    },
+    "gemini/control": {
+      "model": "gemini-3.8-flash",
+      "arm": "control",
+      "n": 1000,
+      "local_submit_started": "2026-12-10T02:30:17+00:00",
+      "batch_id": "batches/ojhu9gu8ojxsh51kigd98mb74c2bxoitcc8l",
+      "submitted_at": "2026-12-10T02:31:26+00:00",
+      "input_file": "files/3v3dgnrfoioc",
+      "status": "done",
+      "local_submitted_at": "2026-12-10T02:31:33+00:00",
+      "final_status": "JOB_STATE_SUCCEEDED",
+      "counts": {},
+      "completed_at": "2026-12-10T02:35:09+00:00",
+      "observed_done_at": "2026-12-10T02:37:24+00:00"
+    },
+    "gemini/implicit": {
+      "model": "gemini-3.8-flash",
+      "arm": "implicit",
+      "n": 1000,
+      "local_submit_started": "2026-12-10T02:31:33+00:00",
+      "batch_id": "batches/gsm0f6upzwuwnrchwehvreh6h1cxbwhn74kn",
+      "submitted_at": "2026-12-10T02:35:10+00:00",
+      "input_file": "files/pl6skhd3c124",
+      "status": "done",
+      "local_submitted_at": "2026-12-10T02:35:16+00:00",
+      "final_status": "JOB_STATE_SUCCEEDED",
+      "counts": {},
+      "completed_at": "2026-12-10T02:38:13+00:00",
+      "observed_done_at": "2026-12-10T02:40:10+00:00"
+    }
+  },
+  "gemini_cache_errors": [
+    {
+      "at": "2026-12-10T04:28:16+00:00",
+      "error": "ClientError(\"404 Not Found. {'message': '', 'status': 'Not Found'}\")"
+    },
+    {
+      "at": "2026-12-10T04:29:21+00:00",
+      "error": "ClientError(\"404 Not Found. {'message': '', 'status': 'Not Found'}\")"
+    }
+  ]
+}
