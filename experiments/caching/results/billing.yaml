@@ -51,19 +51,26 @@ openai:
 
 gemini:
   verdict: >-
-    Open. Cloud Billing so far shows only the sync sample ($0.08, matching exactly); the two batches ($4.17 at batch rates, $8.34 at standard) have not posted yet.
+    Confirmed. Billed $4.25 vs $4.2525 computed; every SKU matches the recorded tokens.
+    Batch input and output were billed at batch rates ($3.93, $0.22), and the 455,105 batch
+    cache-read tokens at the Batch-tab cache rate ($0.0375/M: $0.02, where the standard
+    cache rate would give $0.03). So Gemini billed the cache discount on top of batch, at
+    the rate its pricing page lists; it just applied to few tokens (133 of 1,000 requests hit).
   source: "Google Cloud Billing > Reports by SKU (Gemini API), read 2026-12-10; also AI Studio usage"
   window: "Dec 10 billing report"
   tokens: null
-  tokens_by_tier:    # Cloud Billing SKUs; only the sync sample appears so far
+  tokens_by_tier:    # Cloud Billing SKUs: "... text batch" and "... text batch caching" vs "... text"
+    batch: {input_uncached: 10475692, cache_read: 455105, output: 119955}
     standard: {input_uncached: 102487, cache_read: 6850, output: 1268}
-  billed_usd: null   # batches not yet on the bill; sync sample alone billed $0.08
+  billed_usd: 4.25
   notes: >-
-    PARTIAL. Cloud Billing lists three SKUs for gemini-3.8-flash, all matching the 20-request
-    sync sample exactly: input 102,487, cached input 6,850, output 1,268, subtotal $0.08
-    (computed $0.0821). The two batches (2,000 requests, ~10.9M input; $4.17 computed at batch
-    rates, $8.34 at standard) do not appear yet: either batch charges post later, or they sit
-    under another date or SKU. AI Studio's usage view ("1 Day") showed 37 requests and 118,490
-    input tokens, 17 requests and 9,153 tokens more than the sync sample; that extra traffic
-    was not billed. No context-cache storage SKU appears, as expected (no explicit cache was
-    ever created).
+    Cloud Billing lists six gemini-3.8-flash SKUs. Batch: "input token count ... text batch"
+    10,475,692 ($3.93), "output token count ... text batch" 119,955 ($0.22), "input token
+    count ... text batch caching" 455,105 ($0.02). Standard (the 20-request sync sample):
+    input 102,487 ($0.08), cached input 6,850 ($0.00), output 1,268 ($0.00). Subtotal $4.25.
+    The batch charges posted about a day after the sync sample's. At standard rates the
+    batches would have cost $8.34, and at the standard cache rate the caching SKU would read
+    $0.03, so the responses' serviceTier "STANDARD" label did not mean standard pricing.
+    AI Studio's usage view ("1 Day") showed 17 requests and 9,153 input tokens more than the
+    sync sample; that extra traffic was not billed. No context-cache storage SKU appears, as
+    expected (no explicit cache was ever created).

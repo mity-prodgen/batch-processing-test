@@ -366,8 +366,9 @@ the dashboards. Full tables, batch ids and times are in
 | Gemini | implicit | 133 / 1,000 | 8.4% | $2.02 | 53.5% off |
 
 Pre-warmed arms include their warm-up request. Gemini is at the promotional rate with cache
-reads at the Batch-tab rate; the summary also shows it at 2027 rates and at the standard
-cache rate, because Google's batch page and pricing page disagree on which applies.
+reads at the Batch-tab rate, which is what Google billed; the summary also shows it at 2027
+rates and at the standard cache rate, because Google's batch page and pricing page disagree
+on which applies.
 
 - **Anthropic and OpenAI: the cache discount does show up on top of batch** in usage. Cached
   arms paid 85-89% less for input than their controls. Anthropic hit 999 of 1,000, above the
@@ -375,7 +376,8 @@ cache rate, because Google's batch page and pricing page disagree on which appli
   only imply it through a batch cached-input price.
 - **Gemini: only marginally.** Implicit caching hit 133 of 1,000 requests, and each hit covered
   only about 3,400 of ~5,450 prefix tokens, so input cost fell 7%. The same happened at
-  standard price (2 of 20 sync requests hit).
+  standard price (2 of 20 sync requests hit). The hits that did happen were billed at the
+  batch cache rate, so the discounts do stack; they just applied to few tokens.
 - **Gemini explicit caching could not be tested.** Creating the cache for `gemini-3.8-flash`
   returned `404 Not Found` every time (during the run, in a separate probe, and on two retries
   two hours later), although the API lists the
@@ -395,7 +397,7 @@ cache rate, because Google's batch page and pricing page disagree on which appli
 |---|---|---|---|---|
 | Anthropic | $3.81 | $3.81 | every token type matches | cache rate billed on top of batch |
 | OpenAI | $1.66 | $2.57 | every request and token matches | cache rate billed on top of batch; the gap is 481 requests in the free "Data sharing incentive tier" |
-| Gemini | $0.08 so far | $4.25 | sync sample matches | open: the batch charges have not posted yet |
+| Gemini | $4.25 | $4.25 | every SKU matches | cache rate billed on top of batch, at the Batch-tab rate |
 
 - **Anthropic:** without the batch discount on cache reads the day would have cost about
   $4.66; without any cache discount, about $11.43.
@@ -404,8 +406,11 @@ cache rate, because Google's batch page and pricing page disagree on which appli
   $1.63-1.66. Without the cache discount the bill would have been about $5.00 even with the
   allowance. No dashboard view splits cached from uncached input, so the exact cached rate
   isn't visible.
-- **Gemini:** Cloud Billing shows only the 20 sync requests ($0.08, matching to the token).
-  The two batches should come to $4.17 at batch rates or $8.34 at standard rates.
+- **Gemini:** batch input ($3.93) and output ($0.22) were billed at batch rates, not the
+  $8.34 standard rates would give, so the responses' `SERVICE_TIER_STANDARD` label is just a
+  label. The 455,105 batch cache reads have their own "batch caching" SKU, billed $0.02: the
+  Batch-tab rate ($0.017), not the standard cache rate ($0.034). The batch charges posted
+  about a day after the sync sample's.
 
 ### Verification
 

@@ -183,7 +183,7 @@ RUN_NOTES = """- **Gemini explicit caching could not be run.** `client.caches.cr
 - **OpenAI usage reports no cache writes** for `gpt-5.4-mini` (`cache_write_tokens` is null),
   and its pricing lists no write price, so writes cost nothing extra here as far as usage shows.
 - **Gemini batch responses carry `serviceTier: SERVICE_TIER_STANDARD`** in their usage block.
-  Probably a tier label rather than the price applied; worth checking on the dashboard.
+  Only a label: Cloud Billing charged those requests at batch rates (see "Billed amounts").
 - **Submission was sequential, not simultaneous:** each ~23 MB batch took 1-4 minutes to
   upload, so the nine batches went in over 18 minutes (02:16-02:35 UTC). Each arm has its own
   prefix, so this does not let one arm warm another's cache.
@@ -307,7 +307,8 @@ def build(rd: Path | None = None) -> str:
         L += ["", "### Gemini, four ways", "",
               "The pricing page's Batch tab lists a context-caching rate of half the standard "
               "one, while the batch-api page says batch cache hits pay \"the standard context "
-              "caching rates\". The promotional rates end on 2026-12-31.", "",
+              "caching rates\". The bill settled it: the batch cache reads were charged at the "
+              "Batch-tab rate (first column). The promotional rates end on 2026-12-31.", "",
               "| Arm | Promo, Batch-tab cache rate | Promo, standard cache rate "
               "| 2027, Batch-tab cache rate | 2027, standard cache rate |", "|---|---|---|---|---|"]
         for arm, a in g.items():

@@ -1,6 +1,6 @@
 # Does prompt caching stack with the batch discount?
 
-Generated 2026-12-09T22:06:43-08:00 from the raw per-request JSONL in `results/raw/`. Same 1,000 tickets as the first run, each preceded by a ~5,000-token labeling guide (`data/guidelines.md`).
+Generated 2026-12-10T06:26:18-08:00 from the raw per-request JSONL in `results/raw/`. Same 1,000 tickets as the first run, each preceded by a ~5,000-token labeling guide (`data/guidelines.md`).
 
 **Every dollar figure in this file is computed from provider-reported usage times list prices.** The section "Billed amounts" compares it with what each provider billed.
 
@@ -14,7 +14,7 @@ All of the above is computed from usage. Checked against each provider's billing
 
 - **Anthropic (`claude-haiku-4-5`):** Confirmed. Billed $3.81 vs $3.8142 computed; every token count matches. Without the batch discount on cache reads the day would be ~$4.66, without the cache discount ~$11.43.
 - **OpenAI (`gpt-5.4-mini`):** Confirmed. Billed $1.66 vs $2.5716 computed; every request and token matches. The gap is 481 requests that ran in the free "Data sharing incentive tier". Without the cache discount the bill would be ~$5.00 even with that allowance.
-- **Gemini (`gemini-3.8-flash`):** Open. Cloud Billing so far shows only the sync sample ($0.08, matching exactly); the two batches ($4.17 at batch rates, $8.34 at standard) have not posted yet.
+- **Gemini (`gemini-3.8-flash`):** Confirmed. Billed $4.25 vs $4.2525 computed; every SKU matches the recorded tokens. Batch input and output were billed at batch rates ($3.93, $0.22), and the 455,105 batch cache-read tokens at the Batch-tab cache rate ($0.0375/M: $0.02, where the standard cache rate would give $0.03). So Gemini billed the cache discount on top of batch, at the rate its pricing page lists; it just applied to few tokens (133 of 1,000 requests hit).
 
 Observations from the run:
 
@@ -37,7 +37,7 @@ Observations from the run:
 - **OpenAI usage reports no cache writes** for `gpt-5.4-mini` (`cache_write_tokens` is null),
   and its pricing lists no write price, so writes cost nothing extra here as far as usage shows.
 - **Gemini batch responses carry `serviceTier: SERVICE_TIER_STANDARD`** in their usage block.
-  Probably a tier label rather than the price applied; worth checking on the dashboard.
+  Only a label: Cloud Billing charged those requests at batch rates (see "Billed amounts").
 - **Submission was sequential, not simultaneous:** each ~23 MB batch took 1-4 minutes to
   upload, so the nine batches went in over 18 minutes (02:16-02:35 UTC). Each arm has its own
   prefix, so this does not let one arm warm another's cache.
@@ -98,7 +98,7 @@ Prefix size used for "prefix tokens from cache":
 
 ### Gemini, four ways
 
-The pricing page's Batch tab lists a context-caching rate of half the standard one, while the batch-api page says batch cache hits pay "the standard context caching rates". The promotional rates end on 2026-12-31.
+The pricing page's Batch tab lists a context-caching rate of half the standard one, while the batch-api page says batch cache hits pay "the standard context caching rates". The bill settled it: the batch cache reads were charged at the Batch-tab rate (first column). The promotional rates end on 2026-12-31.
 
 | Arm | Promo, Batch-tab cache rate | Promo, standard cache rate | 2027, Batch-tab cache rate | 2027, standard cache rate |
 |---|---|---|---|---|
@@ -157,7 +157,7 @@ Dashboard figures are typed into `results/billing.yaml` by hand; this section co
 |---|---|---|---|---|
 | Anthropic (`claude-haiku-4-5`) | Anthropic Console: Usage > Token usage (hourly, UTC) and the cost page, read 2026-12-10 | $3.8100 | $3.8142 | -$0.0042 |
 | OpenAI (`gpt-5.4-mini`) | OpenAI platform: cost page (Dec 10) and Usage > Batch tab, read 2026-12-10 | $1.6600 | $2.5716 | -$0.9116 |
-| Gemini (`gemini-3.8-flash`) | Google Cloud Billing > Reports by SKU (Gemini API), read 2026-12-10; also AI Studio usage | _not yet_ | $4.2525 |  |
+| Gemini (`gemini-3.8-flash`) | Google Cloud Billing > Reports by SKU (Gemini API), read 2026-12-10; also AI Studio usage | $4.2500 | $4.2525 | -$0.0025 |
 
 ### Anthropic (`claude-haiku-4-5`): dashboard tokens vs recorded usage
 
@@ -196,11 +196,14 @@ Window: Dec 10 billing report.
 
 | Token type | Dashboard | Recorded | Match |
 |---|---|---|---|
+| Uncached input, batch | 10,475,692 | 10,475,692 | yes |
+| Cache read, batch | 455,105 | 455,105 | yes |
+| Output, batch | 119,955 | 119,955 | yes |
 | Uncached input, standard | 102,487 | 102,487 | yes |
 | Cache read, standard | 6,850 | 6,850 | yes |
 | Output, standard | 1,268 | 1,268 | yes |
 
-PARTIAL. Cloud Billing lists three SKUs for gemini-3.8-flash, all matching the 20-request sync sample exactly: input 102,487, cached input 6,850, output 1,268, subtotal $0.08 (computed $0.0821). The two batches (2,000 requests, ~10.9M input; $4.17 computed at batch rates, $8.34 at standard) do not appear yet: either batch charges post later, or they sit under another date or SKU. AI Studio's usage view ("1 Day") showed 37 requests and 118,490 input tokens, 17 requests and 9,153 tokens more than the sync sample; that extra traffic was not billed. No context-cache storage SKU appears, as expected (no explicit cache was ever created).
+Cloud Billing lists six gemini-3.8-flash SKUs. Batch: "input token count ... text batch" 10,475,692 ($3.93), "output token count ... text batch" 119,955 ($0.22), "input token count ... text batch caching" 455,105 ($0.02). Standard (the 20-request sync sample): input 102,487 ($0.08), cached input 6,850 ($0.00), output 1,268 ($0.00). Subtotal $4.25. The batch charges posted about a day after the sync sample's. At standard rates the batches would have cost $8.34, and at the standard cache rate the caching SKU would read $0.03, so the responses' serviceTier "STANDARD" label did not mean standard pricing. AI Studio's usage view ("1 Day") showed 17 requests and 9,153 input tokens more than the sync sample; that extra traffic was not billed. No context-cache storage SKU appears, as expected (no explicit cache was ever created).
 
 Gemini's explicit-cache attempts all returned 404 (see Findings), so no cache was created and no cache storage should be billed.
 
